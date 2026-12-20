@@ -121,7 +121,10 @@ internal fun RecentSearches(
         item("search-filter-header", span = { GridItemSpan(maxLineSpan) }) { header() }
         gridItems(items = searches, key = { it }) { query ->
             ListItem(
-                modifier = Modifier.fillMaxWidth().clickable { onSelect(query) },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .tvFocusBorder(MaterialTheme.shapes.medium)
+                    .clickable { onSelect(query) },
                 leadingContent = {
                     Icon(
                         Icons.Rounded.History,
@@ -320,7 +323,10 @@ private fun FavoriteResultItem(
         ?.let { countryName(it, LocalConfiguration.current.locales[0]) }
         ?: station.country
     ListItem(
-        modifier = modifier.fillMaxWidth().clickable(onClick = onTap),
+        modifier = modifier
+            .fillMaxWidth()
+            .tvFocusBorder(MaterialTheme.shapes.medium)
+            .clickable(onClick = onTap),
         leadingContent = {
             val context = LocalContext.current
             val logoModel = logoModelFor(station.logoPath)
@@ -420,7 +426,10 @@ private fun RegistryResultItem(
         ?.let { countryName(it, LocalConfiguration.current.locales[0]) }
         ?: station.country
     ListItem(
-        modifier = modifier.fillMaxWidth().clickable(onClick = onTap),
+        modifier = modifier
+            .fillMaxWidth()
+            .tvFocusBorder(MaterialTheme.shapes.medium)
+            .clickable(onClick = onTap),
         leadingContent = {
             StationLogoSurface(
                 logoModel = logoModelFor(station.logoUrl),

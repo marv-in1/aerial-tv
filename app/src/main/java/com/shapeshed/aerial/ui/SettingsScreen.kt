@@ -166,7 +166,9 @@ internal fun SettingsContent(
                 }
                 item(contentType = "setting") {
                     ListItem(
-                        modifier = Modifier.clickable { onShowHomeChange(!showHome) },
+                        modifier = Modifier
+                            .tvFocusBorder(MaterialTheme.shapes.medium)
+                            .clickable { onShowHomeChange(!showHome) },
                         leadingContent = { Icon(Icons.Rounded.Home, contentDescription = null) },
                         supportingContent = { Text(stringResource(R.string.show_home_desc)) },
                         trailingContent = {
@@ -181,7 +183,9 @@ internal fun SettingsContent(
                 }
                 item(contentType = "setting") {
                     ListItem(
-                        modifier = Modifier.clickable { onShowStreamBitrateChange(!showStreamBitrate) },
+                        modifier = Modifier
+                            .tvFocusBorder(MaterialTheme.shapes.medium)
+                            .clickable { onShowStreamBitrateChange(!showStreamBitrate) },
                         leadingContent = { Icon(Icons.Rounded.GraphicEq, contentDescription = null) },
                         supportingContent = { Text(stringResource(R.string.show_stream_bitrate_desc)) },
                         trailingContent = {
@@ -210,7 +214,9 @@ internal fun SettingsContent(
                 }
                 item(contentType = "action") {
                     ListItem(
-                        modifier = Modifier.clickable(onClick = onExport),
+                        modifier = Modifier
+                            .tvFocusBorder(MaterialTheme.shapes.medium)
+                            .clickable(onClick = onExport),
                         leadingContent = {
                             Icon(Icons.Rounded.FileDownload, contentDescription = null)
                         },
@@ -221,7 +227,9 @@ internal fun SettingsContent(
                 }
                 item(contentType = "action") {
                     ListItem(
-                        modifier = Modifier.clickable(onClick = onImport),
+                        modifier = Modifier
+                            .tvFocusBorder(MaterialTheme.shapes.medium)
+                            .clickable(onClick = onImport),
                         leadingContent = {
                             Icon(Icons.Rounded.FileUpload, contentDescription = null)
                         },
@@ -239,6 +247,7 @@ internal fun SettingsContent(
                         modifier = Modifier
                             .fillMaxWidth()
                             .testTag("settings-version")
+                            .tvFocusBorder(MaterialTheme.shapes.medium)
                             .clickable {
                                 val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                                 clipboard.setPrimaryClip(ClipData.newPlainText("version", versionLabel))

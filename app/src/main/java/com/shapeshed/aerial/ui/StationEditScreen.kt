@@ -175,6 +175,7 @@ internal fun StationEditContent(
                             .fillMaxSize()
                             .clip(CircleShape)
                             .background(MaterialTheme.colorScheme.primaryContainer)
+                            .tvFocusBorder(CircleShape)
                             .semantics {
                                 role = Role.Button
                                 contentDescription = changeLogoLabel

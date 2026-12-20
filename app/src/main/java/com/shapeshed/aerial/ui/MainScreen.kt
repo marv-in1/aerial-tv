@@ -38,6 +38,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.material3.rememberContainedSearchBarState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -47,6 +48,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -193,6 +195,8 @@ fun MainScreen(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+    val configuration = LocalConfiguration.current
+    val isTv = isTelevisionUiMode(configuration.uiMode)
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
     val uiState by viewModel.mainUiState.collectAsStateWithLifecycle()
@@ -200,7 +204,12 @@ fun MainScreen(
     val stations = uiState.home.stations
     val currentStation = playbackUiState.station
     val playbackQueue = playbackUiState.queue
+    val mediaPlaybackQueue = playbackQueue.takeIf { queue ->
+        queue.size > 1 && currentStation != null && queue.any(currentStation::matches)
+    } ?: stations
     val nextPlaybackStation = currentStation?.let { playbackQueue.stationAtOffset(it, 1) }
+    val nextMediaPlaybackStation = currentStation?.let { mediaPlaybackQueue.stationAtOffset(it, 1) }
+    val previousMediaPlaybackStation = currentStation?.let { mediaPlaybackQueue.stationAtOffset(it, -1) }
     val hasStationNavigation = nextPlaybackStation != null
     val isPlaying = playbackUiState.isPlaying
     val isBuffering = playbackUiState.isBuffering
@@ -236,7 +245,7 @@ fun MainScreen(
     val favoritesSort = uiState.home.preferences.favoritesSort
     val showStreamBitrate = uiState.home.preferences.showStreamBitrate
     val showHome = uiState.home.preferences.showHome
-    val appLocale = LocalConfiguration.current.locales[0]
+    val appLocale = configuration.locales[0]
     val tagLabels = rememberTagLabels()
 
     val textFieldState = rememberTextFieldState()
@@ -432,6 +441,13 @@ fun MainScreen(
         currentRoute is AerialRoute.Mood
     val isSearchRoute = currentRoute == AerialRoute.Home || currentRoute == AerialRoute.Favorites
 
+    LaunchedEffect(isTv, currentRoute, showNowPlaying, isSearchExpanded) {
+        if (isTv && !showNowPlaying && !isSearchExpanded) {
+            focusManager.clearFocus(force = true)
+            focusManager.moveFocus(FocusDirection.Next)
+        }
+    }
+
     val renderMainRoute: @Composable (Int, CuratedMood?) -> Unit = { destination, mood ->
         MainRouteContent(
             destination = destination,
@@ -462,6 +478,29 @@ fun MainScreen(
     Box(
         modifier = modifier
             .fillMaxSize()
+            .tvMediaKeys(enabled = isTv) { action ->
+                when (action) {
+                    TvPlaybackAction.TogglePlayback -> viewModel.togglePlayback()
+
+                    TvPlaybackAction.Play -> {
+                        if (!isPlaying && !isBuffering) viewModel.togglePlayback()
+                    }
+
+                    TvPlaybackAction.Pause -> {
+                        if (isPlaying || isBuffering) viewModel.togglePlayback()
+                    }
+
+                    TvPlaybackAction.Stop -> viewModel.stopAndClear()
+
+                    TvPlaybackAction.Next -> {
+                        nextMediaPlaybackStation?.let { viewModel.play(it, mediaPlaybackQueue) }
+                    }
+
+                    TvPlaybackAction.Previous -> {
+                        previousMediaPlaybackStation?.let { viewModel.play(it, mediaPlaybackQueue) }
+                    }
+                }
+            }
             .semantics { isTraversalGroup = true },
     ) {
         AdaptiveNavigationShell(
@@ -529,6 +568,7 @@ fun MainScreen(
                     onSetSleepTimer = { viewModel.setSleepTimer(it) },
                     onCancelSleepTimer = { viewModel.cancelSleepTimer() },
                     onDismiss = { viewModel.setShowNowPlaying(false) },
+                    onStop = viewModel::stopAndClear,
                 )
             } else {
                 Box(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface))

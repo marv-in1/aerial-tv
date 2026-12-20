@@ -126,10 +126,12 @@ internal fun FilterPickerSheetContent(
             ) {
                 items(visibleItems, key = { it.value }) { item ->
                     ListItem(
-                        modifier = Modifier.clickable {
-                            onToggle(item.value)
-                            onSelectionComplete()
-                        },
+                        modifier = Modifier
+                            .tvFocusBorder(MaterialTheme.shapes.medium)
+                            .clickable {
+                                onToggle(item.value)
+                                onSelectionComplete()
+                            },
                         trailingContent = { Checkbox(checked = item.selected, onCheckedChange = null) },
                     ) {
                         Text(item.label)

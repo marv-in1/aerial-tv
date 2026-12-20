@@ -29,6 +29,7 @@ import androidx.compose.material.icons.automirrored.rounded.ViewList
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.GridView
+import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Radio
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ButtonGroup
@@ -38,6 +39,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalToggleButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -116,6 +118,7 @@ internal fun FavoritesTabContent(
     onSortSelect: (FavoritesSort) -> Unit,
     onStationLongPress: (Station) -> Unit,
     modifier: Modifier = Modifier,
+    isTv: Boolean = isTelevisionUiMode(LocalConfiguration.current.uiMode),
 ) {
     // Matches Drive's "No starred files": just the illustration and caption, no sort/view
     // controls (meaningless with nothing to sort) and no button — the search bar above is
@@ -216,6 +219,7 @@ internal fun FavoritesTabContent(
                             isBuffering = isBuffering && isActive,
                             onClick = { onPlay(station) },
                             onLongClick = { onStationLongPress(station) },
+                            isTv = isTv,
                             modifier = Modifier
                                 .testTag("favorite-card-${station.id}"),
                         )
@@ -228,6 +232,7 @@ internal fun FavoritesTabContent(
                             onPlay = { onPlay(station) },
                             onDismiss = { onRemoveFavorite(station) },
                             onLongClick = { onStationLongPress(station) },
+                            isTv = isTv,
                             horizontalPadding = 0.dp,
                             modifier = Modifier.testTag("favorite-list-${station.id}"),
                         )
@@ -367,6 +372,7 @@ private fun StationListRow(
     onPlay: () -> Unit,
     onDismiss: () -> Unit,
     onLongClick: () -> Unit,
+    isTv: Boolean,
     modifier: Modifier = Modifier,
     horizontalPadding: Dp = 16.dp,
 ) {
@@ -440,14 +446,16 @@ private fun StationListRow(
         ) {
             ListItem(
                 colors = ListItemDefaults.colors(containerColor = androidx.compose.ui.graphics.Color.Transparent),
-                modifier = Modifier.combinedClickable(
-                    onClick = onPlay,
-                    onLongClickLabel = stationOptionsLabel,
-                    onLongClick = {
-                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                        onLongClick()
-                    },
-                ),
+                modifier = Modifier
+                    .tvFocusBorder(MaterialTheme.shapes.medium, isTv)
+                    .combinedClickable(
+                        onClick = onPlay,
+                        onLongClickLabel = stationOptionsLabel,
+                        onLongClick = {
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            onLongClick()
+                        },
+                    ),
                 leadingContent = {
                     StationAvatar(
                         station = station,
@@ -474,23 +482,36 @@ private fun StationListRow(
                         )
                     }
                 },
-                trailingContent = if (isActive && (isPlaying || isBuffering)) {
+                trailingContent = if (isTv || (isActive && (isPlaying || isBuffering))) {
                     {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            when {
-                                isBuffering -> CircularWavyProgressIndicator(
-                                    modifier = Modifier.size(24.dp),
-                                    color = MaterialTheme.colorScheme.onSecondaryContainer,
-                                    trackColor = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.3f),
-                                )
+                            if (isActive && (isPlaying || isBuffering)) {
+                                when {
+                                    isBuffering -> CircularWavyProgressIndicator(
+                                        modifier = Modifier.size(24.dp),
+                                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                        trackColor = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.3f),
+                                    )
 
-                                isPlaying -> EqualizerBars(
-                                    color = MaterialTheme.colorScheme.onSecondaryContainer,
-                                    modifier = Modifier
-                                        .size(width = 28.dp, height = 22.dp)
-                                        .semantics { contentDescription = pauseLabel },
-                                    barCount = 3,
-                                )
+                                    isPlaying -> EqualizerBars(
+                                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                        modifier = Modifier
+                                            .size(width = 28.dp, height = 22.dp)
+                                            .semantics { contentDescription = pauseLabel },
+                                        barCount = 3,
+                                    )
+                                }
+                            }
+                            if (isTv) {
+                                IconButton(
+                                    onClick = onLongClick,
+                                    modifier = Modifier.testTag("station-options-${station.id}"),
+                                ) {
+                                    Icon(
+                                        Icons.Rounded.MoreVert,
+                                        contentDescription = stationOptionsLabel,
+                                    )
+                                }
                             }
                         }
                     }
@@ -523,6 +544,7 @@ private fun StationTile(
     isBuffering: Boolean,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
+    isTv: Boolean,
     modifier: Modifier = Modifier,
     showActivityIndicator: Boolean = true,
 ) {
@@ -545,6 +567,7 @@ private fun StationTile(
         tonalElevation = 1.dp,
         modifier = modifier
             .fillMaxWidth()
+            .tvFocusBorder(MaterialTheme.shapes.medium, isTv)
             .combinedClickable(
                 onClick = onClick,
                 onLongClickLabel = stationOptionsLabel,
@@ -605,6 +628,17 @@ private fun StationTile(
                                 barCount = 3,
                             )
                         }
+                    }
+                }
+                if (isTv) {
+                    IconButton(
+                        onClick = onLongClick,
+                        modifier = Modifier.testTag("station-options-${station.id}"),
+                    ) {
+                        Icon(
+                            Icons.Rounded.MoreVert,
+                            contentDescription = stationOptionsLabel,
+                        )
                     }
                 }
             }

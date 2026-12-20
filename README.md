@@ -23,6 +23,17 @@ Just radio for Android.
 - No sign-up. You are not the product, just listen to radio.
 - Keep listening privately with no ads, analytics, tracking SDKs, Firebase, or accounts.
 
+## Android TV
+
+This fork adds a Leanback launcher entry, a TV banner, and remote-control support.
+
+- Use the direction keys to move the visible focus and the center key to select.
+- Use Back to return to the previous screen.
+- Media keys control play/pause, stop, and previous/next station where available.
+- TV station cards include an options button for editing or removal, and the full player includes a Stop button.
+
+TV-specific controls are enabled only in Android TV UI mode; the phone layout is unchanged.
+
 ## Development
 
 Developer documentation lives in [DEVELOPERS.md](DEVELOPERS.md). See
