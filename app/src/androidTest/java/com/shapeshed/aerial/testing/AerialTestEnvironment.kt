@@ -33,5 +33,5 @@ object AerialTestEnvironment {
         }
     }
 
-    private const val TEST_APPLICATION_ID = "com.shapeshed.aerial.deviceTest"
+    private const val TEST_APPLICATION_ID = "com.marv_in1.aerial_tv.deviceTest"
 }

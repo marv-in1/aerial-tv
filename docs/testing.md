@@ -71,13 +71,13 @@ overloads) rather than adding one.
 Instrumented tests use the `deviceTest` build type and target:
 
 ```text
-com.shapeshed.aerial.deviceTest
+com.marv_in1.aerial_tv.deviceTest
 ```
 
 The normal development app remains:
 
 ```text
-com.shapeshed.aerial
+com.marv_in1.aerial_tv
 ```
 
 `AerialTestRunner` and `AerialTestEnvironment` fail if the instrumentation target

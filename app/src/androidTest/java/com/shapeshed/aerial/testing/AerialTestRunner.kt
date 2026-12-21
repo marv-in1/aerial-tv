@@ -15,6 +15,6 @@ class AerialTestRunner : AndroidJUnitRunner() {
     }
 
     private companion object {
-        const val TEST_APPLICATION_ID = "com.shapeshed.aerial.deviceTest"
+        const val TEST_APPLICATION_ID = "com.marv_in1.aerial_tv.deviceTest"
     }
 }

@@ -60,7 +60,7 @@ android {
         releaseKeyPassword
 
     defaultConfig {
-        applicationId "com.shapeshed.aerial"
+        applicationId "com.marv_in1.aerial_tv"
         minSdk 26
         targetSdk 37
         versionCode 22

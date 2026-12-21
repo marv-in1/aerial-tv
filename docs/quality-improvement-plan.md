@@ -442,8 +442,8 @@ Recommended next steps:
   shifts).
 - **Configuration cache is not enabled globally**: it races KSP sources with the
   combined release gate. It is fine for a narrow `compileDebugKotlin`.
-- **Do not run instrumentation against `com.shapeshed.aerial`**: tests use the
-  isolated `deviceTest` build type / `com.shapeshed.aerial.deviceTest`.
+- **Do not run instrumentation against `com.marv_in1.aerial_tv`**: tests use the
+  isolated `deviceTest` build type / `com.marv_in1.aerial_tv.deviceTest`.
 - **No version literals** in Gradle scripts; add versions to
   `gradle/libs.versions.toml`.
 - **ktlint formatter does not converge on this codebase.** `ktlintFormat` leaves
