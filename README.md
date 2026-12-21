@@ -1,18 +1,10 @@
-# Aerial
+# Aerial TV
 
-Just radio for Android.
+Just radio for Android TV.
 
 ## Install
 
-<p>
-<a href="https://play.google.com/store/apps/details?id=com.shapeshed.aerial"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="80"></a>
-&nbsp;&nbsp;
-<a href="https://f-droid.org/packages/com.shapeshed.aerial"><img src="https://f-droid.org/badge/get-it-on.png" alt="Get it on F-Droid" height="80"></a>
-</p>
-
-<p>
-  <img src="docs/branding/aerial-feature-graphic.png" alt="Aerial branded feature graphic" width="820">
-</p>
+Not jet.
 
 ## Features
 
@@ -42,7 +34,7 @@ Developer documentation lives in [DEVELOPERS.md](DEVELOPERS.md). See
 
 ## Privacy
 
-Aerial does not include advertising, analytics, tracking SDKs, Firebase,
+Aerial TV does not include advertising, analytics, tracking SDKs, Firebase,
 Crashlytics, Google Play Services, or user accounts. See [PRIVACY.md](PRIVACY.md)
 for the full privacy policy.
 
