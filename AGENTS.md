@@ -4,11 +4,12 @@ Guidance for future agents working on Aerial.
 
 ## Project
 
-Aerial is a lightweight Android radio player built with Kotlin, Gradle, and
-Jetpack Compose Material 3. The package/application id is:
+Aerial TV is a lightweight Android radio player built with Kotlin, Gradle, and
+Jetpack Compose Material 3. The code namespace is `com.shapeshed.aerial`, and
+the application id is:
 
 ```text
-com.shapeshed.aerial
+com.marv_in1.aerial_tv
 ```
 
 Use JDK 17 or newer; builds target Java 17 bytecode. CI builds with JDK 25. The
@@ -62,9 +63,9 @@ previews first.
 ## On-device tests
 
 Instrumented tests use the `deviceTest` build type and the isolated application id
-`com.shapeshed.aerial.deviceTest`. This keeps the test APK, database, preferences,
+`com.marv_in1.aerial_tv.deviceTest`. This keeps the test APK, database, preferences,
 and cleanup separate from the normal development application
-`com.shapeshed.aerial`.
+`com.marv_in1.aerial_tv`.
 
 Run them with:
 

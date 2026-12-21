@@ -29,6 +29,18 @@ class TvManifestTest {
     }
 
     @Test
+    fun applicationIdAndLabelUseTvIdentity() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val applicationInfo = context.packageManager.getApplicationInfo(context.packageName, 0)
+
+        assertEquals("com.marv_in1.aerial_tv.deviceTest", context.packageName)
+        assertEquals(
+            "Aerial TV",
+            applicationInfo.loadLabel(context.packageManager).toString(),
+        )
+    }
+
+    @Test
     fun tvFeaturesDoNotExcludeTouchDevices() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val packageInfo = context.packageManager.getPackageInfo(
