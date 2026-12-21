@@ -3,6 +3,7 @@ package com.shapeshed.aerial.ui
 import android.content.ClipboardManager
 import android.content.Context
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -12,6 +13,8 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import com.shapeshed.aerial.R
 import com.shapeshed.aerial.testing.AerialTestEnvironmentRule
 import com.shapeshed.aerial.ui.MainActivity
@@ -40,6 +43,7 @@ class MainActivityNavigationTest {
     @Test
     fun tappingVersionCopiesBuildInformation() {
         composeRule.onNodeWithContentDescription(string(R.string.settings)).performClick()
+        composeRule.onNode(hasScrollAction()).performTouchInput { swipeUp() }
         composeRule.onNodeWithTag("settings-version").performClick()
 
         val clipboard = composeRule.activity
