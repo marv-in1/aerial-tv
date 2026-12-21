@@ -82,7 +82,7 @@
         <item quantity="one">Imported %1$d station and settings</item>
         <item quantity="other">Imported %1$d stations and settings</item>
     </plurals>
-    <string name="version_format" translatable="false">Aerial %1$s</string>
+    <string name="version_format" translatable="false">Version %1$s</string>
     <string name="build_label_format" translatable="false">%1$s</string>
     <string name="language">Language</string>
     <string name="language_system_default">System default</string>
