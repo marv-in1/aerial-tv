@@ -44,6 +44,7 @@ import androidx.compose.material.icons.rounded.Radio
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material.icons.rounded.SkipPrevious
+import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -68,6 +69,8 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
@@ -75,6 +78,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalViewConfiguration
@@ -134,8 +138,11 @@ fun NowPlayingScreen(
     onCancelSleepTimer: () -> Unit,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
+    onStop: () -> Unit = {},
+    isTv: Boolean = isTelevisionUiMode(LocalConfiguration.current.uiMode),
 ) {
     val context = LocalContext.current
+    val closePlayerFocusRequester = remember { FocusRequester() }
     val shareStationLabel = stringResource(R.string.share_station)
     val dismissThresholdPx = with(LocalDensity.current) { 64.dp.toPx() }
     var dragOffsetY by remember { mutableFloatStateOf(0f) }
@@ -195,6 +202,9 @@ fun NowPlayingScreen(
     // When the timer clears (it expired, or was cancelled), close the picker too. Keyed on the
     // active->inactive transition so a picker opened with no timer running stays open.
     LaunchedEffect(sleepTimer == null) { if (sleepTimer == null) showSleepTimer = false }
+    LaunchedEffect(isTv) {
+        if (isTv) closePlayerFocusRequester.requestFocus()
+    }
 
     Scaffold(
         modifier = modifier
@@ -228,7 +238,9 @@ fun NowPlayingScreen(
                 navigationIcon = {
                     IconButton(
                         onClick = onDismiss,
-                        modifier = Modifier.semantics { traversalIndex = 0f },
+                        modifier = Modifier
+                            .focusRequester(closePlayerFocusRequester)
+                            .semantics { traversalIndex = 0f },
                     ) {
                         Icon(
                             Icons.Rounded.KeyboardArrowDown,
@@ -237,6 +249,14 @@ fun NowPlayingScreen(
                     }
                 },
                 actions = {
+                    if (isTv) {
+                        IconButton(onClick = onStop) {
+                            Icon(
+                                Icons.Rounded.Stop,
+                                contentDescription = stringResource(R.string.stop),
+                            )
+                        }
+                    }
                     SleepTimerAction(active = sleepTimer, onClick = { showSleepTimer = true })
                 },
             )

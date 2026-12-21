@@ -228,7 +228,9 @@ private fun StationContextSheet(station: Station, onEdit: () -> Unit, onDelete: 
             leadingContent = {
                 Icon(Icons.Rounded.Edit, contentDescription = null)
             },
-            modifier = Modifier.clickable(onClick = onEdit),
+            modifier = Modifier
+                .tvFocusBorder(MaterialTheme.shapes.medium)
+                .clickable(onClick = onEdit),
         ) {
             Text(stringResource(R.string.action_edit))
         }
@@ -240,7 +242,9 @@ private fun StationContextSheet(station: Station, onEdit: () -> Unit, onDelete: 
                     tint = MaterialTheme.colorScheme.error,
                 )
             },
-            modifier = Modifier.clickable(onClick = onDelete),
+            modifier = Modifier
+                .tvFocusBorder(MaterialTheme.shapes.medium)
+                .clickable(onClick = onDelete),
         ) {
             Text(stringResource(R.string.action_remove), color = MaterialTheme.colorScheme.error)
         }

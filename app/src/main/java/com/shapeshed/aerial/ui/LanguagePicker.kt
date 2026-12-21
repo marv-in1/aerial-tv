@@ -78,7 +78,10 @@ fun LanguageSettingRow(modifier: Modifier = Modifier) {
         ?: stringResource(R.string.language_system_default)
 
     ListItem(
-        modifier = modifier.fillMaxWidth().clickable { showDialog = true },
+        modifier = modifier
+            .fillMaxWidth()
+            .tvFocusBorder(MaterialTheme.shapes.medium)
+            .clickable { showDialog = true },
         leadingContent = { Icon(Icons.Rounded.Language, contentDescription = null) },
         supportingContent = { Text(currentLabel) },
     ) {
@@ -124,7 +127,11 @@ fun LanguageSettingRow(modifier: Modifier = Modifier) {
 @Composable
 private fun LanguageOption(label: String, selected: Boolean, onClick: () -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 8.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .tvFocusBorder(MaterialTheme.shapes.medium)
+            .clickable(onClick = onClick)
+            .padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         RadioButton(selected = selected, onClick = onClick)

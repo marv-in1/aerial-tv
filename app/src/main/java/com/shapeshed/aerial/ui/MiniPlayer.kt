@@ -154,6 +154,7 @@ internal fun MiniPlayer(
                                     modifier = Modifier
                                         .size(52.dp)
                                         .clip(RoundedCornerShape(playPauseCorner))
+                                        .tvFocusBorder(RoundedCornerShape(playPauseCorner))
                                         .clickable {
                                             haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                             onTogglePlayback()
@@ -202,6 +203,7 @@ internal fun MiniPlayer(
                                         modifier = Modifier
                                             .size(52.dp)
                                             .clip(MaterialTheme.shapes.large)
+                                            .tvFocusBorder(MaterialTheme.shapes.large)
                                             .clickable {
                                                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                                 onNextStation()
@@ -223,6 +225,7 @@ internal fun MiniPlayer(
                         Column(
                             modifier = Modifier
                                 .width(columnWidth)
+                                .tvFocusBorder(MaterialTheme.shapes.medium)
                                 .clickable(onClick = onExpand)
                                 .padding(horizontal = 14.dp),
                             verticalArrangement = Arrangement.Center,

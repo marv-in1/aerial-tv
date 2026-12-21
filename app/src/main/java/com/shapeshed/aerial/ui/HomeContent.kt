@@ -428,7 +428,9 @@ private fun MoodStationRow(
     ) {
         ListItem(
             colors = ListItemDefaults.colors(containerColor = androidx.compose.ui.graphics.Color.Transparent),
-            modifier = Modifier.clickable(onClick = onPlay),
+            modifier = Modifier
+                .tvFocusBorder(MaterialTheme.shapes.medium)
+                .clickable(onClick = onPlay),
             leadingContent = {
                 StationLogoSurface(
                     logoModel = logoModelFor(station.logoUrl),
