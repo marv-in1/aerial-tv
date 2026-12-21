@@ -17,7 +17,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 # Pinned to the digest in .github/workflows/release.yml. Do not change it
 # without validating reproducibility; a floating tag can move under us.
-FDROID_BUILDSERVER_IMAGE="${FDROID_BUILDSERVER_IMAGE:-registry.gitlab.com/fdroid/fdroidserver:buildserver-trixie@sha256:9cb68105642ca4e7b295f0ceab10f069f5b3247dc18fa7c36046e9d81aa469a8}"
+FDROID_BUILDSERVER_IMAGE="${FDROID_BUILDSERVER_IMAGE:-registry.gitlab.com/fdroid/fdroidserver:buildserver-trixie@sha256:dee12d536b891127ee984a699ce6542486f652b740f9f8ed56a9fa5b9c8a2bf2}"
 
 INPUT="app/src/main/registry/registry.json"
 OUTPUT="app/build/generated/aerialRegistry/assets/registry.db.compressed"
