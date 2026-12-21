@@ -104,7 +104,10 @@ For a release, update:
 Write each changelog bullet on a single line. The release workflow publishes the
 `CHANGELOG.md` section verbatim as the GitHub release body, and GitHub renders a
 source newline inside a bullet as a hard line break, so wrapped bullets show up
-broken in the release notes.
+broken in the release notes. The tag workflow creates a draft GitHub release.
+Google Play production publishing is opt-in through the `PUBLISH_GOOGLE_PLAY`
+Actions variable and runs only during a manual workflow dispatch when it is set
+to `true`; a tag push never publishes to Google Play.
 
 Use the bump helper when changing versions:
 
