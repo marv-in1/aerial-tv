@@ -115,10 +115,11 @@ jobs:
       - name: Start Android emulator and run isolated device tests
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
         with:
-          api-level: 34
+          api-level: 36
           arch: x86_64
-          profile: pixel_2
-          target: default
+          profile: tv_1080p
+          target: android-tv
+          ram-size: 2048M
           emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
           disable-animations: true
           script: ./scripts/check-device-ready.sh && ./gradlew connectedDeviceTestAndroidTest
