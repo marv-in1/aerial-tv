@@ -4,7 +4,7 @@ Just radio for Android TV.
 
 ## Install
 
-Not jet.
+Not yet.
 
 ## Features
 
